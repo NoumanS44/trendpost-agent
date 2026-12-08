@@ -1,0 +1,80 @@
+llm:
+  provider: groq
+  fast_model: openai/gpt-oss-20b
+  main_model: openai/gpt-oss-120b
+  temperature: 0.0
+
+collection:
+  max_age_hours: 48
+  user_agent: "TrendPostAgent/0.1 (personal project)"
+
+sources:
+  hackernews:
+    enabled: true
+    limit: 30
+  reddit:
+    enabled: false
+    limit: 15
+    subreddits: [technology, artificial, startups, Futurology]
+  rss:
+    enabled: true
+    limit: 10
+    feeds:
+      - {name: TechCrunch, url: "https://techcrunch.com/feed/"}
+      - {name: The Verge, url: "https://www.theverge.com/rss/index.xml"}
+      - {name: Ars Technica, url: "https://feeds.arstechnica.com/arstechnica/index"}
+      - {name: Wired, url: "https://www.wired.com/feed/rss"}
+      - {name: BBC Tech, url: "http://feeds.bbci.co.uk/news/technology/rss.xml"}
+      - {name: Google News Tech, url: "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en"}
+      - {name: Google News Business, url: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en"}
+      - {name: Google News World, url: "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en"}
+      - {name: BBC Business, url: "http://feeds.bbci.co.uk/news/business/rss.xml"}
+      - {name: BBC World, url: "http://feeds.bbci.co.uk/news/world/rss.xml"}
+
+selection:
+  top_n: 15
+  relevance_weight: 6
+  min_relevance: 5
+
+guardrails:
+  blocked_keywords:
+    - election
+    - elections
+    - trump
+    - biden
+    - congress
+    - senate
+    - politics
+    - political
+    - war
+    - gaza
+    - israel
+    - ukraine
+    - abortion
+    - religion
+    - shooting
+    - killed
+    - murder
+    - dead
+    - dies
+    - terror
+    - protest
+    - lawsuit
+content:
+  language: English
+  tone: professional, insightful, analytical, third-person commentary
+  max_chars: 1300
+  max_hashtags: 4
+  min_critic_score: 7
+  max_revisions: 2
+  research_results: 3
+  save_memory: false
+  banned_phrases:
+    - game-changer
+    - game changer
+    - in today's fast-paced world
+    - unlock the power
+    - revolutionize
+    - delve
+    - groundbreaking
+    - cutting-edge

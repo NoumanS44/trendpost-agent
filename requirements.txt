@@ -1,0 +1,11 @@
+langgraph
+langchain
+langchain-groq
+tavily-python
+feedparser
+requests
+pyyaml
+python-dotenv
+pydantic
+langgraph-checkpoint-sqlite
+discord.py
